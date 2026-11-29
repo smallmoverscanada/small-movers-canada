@@ -146,7 +146,9 @@ export default async function handler(req, res) {
       </table>
     </div>`;
 
-  const cityKey = lead.city.trim().toLowerCase();
+  // Normalize accents (e.g. "Orléans" -> "orleans") so the form's displayed city
+  // name still matches the unaccented slugs in each partner's cities list.
+  const cityKey = lead.city.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const recipients = [TO];
   for (const partner of PARTNERS) {
     if (partner.cities.includes(cityKey)) recipients.push(partner.email);
