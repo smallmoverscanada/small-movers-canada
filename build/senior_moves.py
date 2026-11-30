@@ -467,6 +467,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <label for="details">What are you moving?</label>
           <textarea id="details" name="details" placeholder="e.g. one-bedroom suite, bed, dresser, boxes..." rows="2"></textarea>
         </div>
+        <div class="form-field" style="margin-bottom: 16px;">
+          <label>Preferred contact method</label>
+          <div style="display:flex; gap:18px; margin-top:6px;">
+            <label style="font-weight:400; display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="radio" name="contact_preference" value="Either" checked> Either</label>
+            <label style="font-weight:400; display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="radio" name="contact_preference" value="Phone"> Phone</label>
+            <label style="font-weight:400; display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="radio" name="contact_preference" value="Email"> Email</label>
+          </div>
+        </div>
         <input type="hidden" name="lead_type" value="{{LEAD_TYPE}}">
         <input type="hidden" name="_subject" value="New Senior Move Request for {{CITY}}">
         <button type="submit" class="form-submit">

@@ -115,6 +115,7 @@ export default async function handler(req, res) {
     // New fields appended at the END so existing sheet columns never shift.
     residence: (b.residence || '').toString().trim(),
     lead_type: (b.lead_type || '').toString().trim(),
+    contact_preference: (b.contact_preference || '').toString().trim(),
   };
 
   if (!lead.name || !lead.email) {
@@ -143,6 +144,7 @@ export default async function handler(req, res) {
         ${row("What they're moving", lead.details)}
         ${lead.residence ? row('Residence', lead.residence) : ''}
         ${lead.lead_type ? row('Lead type', lead.lead_type) : ''}
+        ${lead.contact_preference ? row('Preferred contact', lead.contact_preference) : ''}
       </table>
     </div>`;
 
