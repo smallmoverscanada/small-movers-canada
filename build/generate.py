@@ -41,13 +41,15 @@ RATE_OVERRIDES = {
     "toronto": (95, 150),
     "calgary": (100, 140),
     "airdrie": (100, 140),  # Lucien (Cargo Van Logistics) — same rates as Calgary
-    "barrie": (85, 150),    # Khalil (Sairon Logistics) — $85/hr 1 mover, $150/hr 2 movers
-    "innisfil": (85, 150),  # Khalil (Sairon Logistics)
-    "orillia": (85, 150),   # Khalil (Sairon Logistics)
-    "bradford": (85, 150),  # Khalil (Sairon Logistics) — Bradford West Gwillimbury
-    "newmarket": (85, 150), # Khalil (Sairon Logistics)
-    "georgina": (85, 150),  # Khalil (Sairon Logistics)
-    "wasaga-beach": (85, 150),  # Khalil (Sairon Logistics)
+    # Barrie / Simcoe corridor — partner removed 2026-12-04 (now uncovered). Rates
+    # left at the former $85/$150 pending review; revert to default $85/$140 if desired.
+    "barrie": (85, 150),
+    "innisfil": (85, 150),
+    "orillia": (85, 150),
+    "bradford": (85, 150),
+    "newmarket": (85, 150),
+    "georgina": (85, 150),
+    "wasaga-beach": (85, 150),
     "winnipeg": (90, 140),  # Vansh/Anmol Kapoor — $90 1 mover, $140 2 movers (1.5h min, see 6e)
 }
 
@@ -57,21 +59,12 @@ CITY_PHONE_OVERRIDES = {
     "victoria": "778-561-4399",
     "calgary": "587-317-9080",
     "airdrie": "587-317-9080",  # Lucien (Cargo Van Logistics) — shares the Calgary tracking line
-    "courtenay": "778-716-0061",
     "kelowna": "778-946-0968",
     "vernon": "778-946-0968",
     "kingston": "343-600-4428",  # Bill (eastern ON) — Twilio tracking number
     "saskatoon": "639-638-8439",  # Trigo (Meshack) — existing Saskatoon line (kept; SK default moved to the new Twilio)
-    "barrie": "249-444-6102",  # Khalil (Sairon Logistics) — Twilio tracking # → +18078086110, src=BAR
-    "innisfil": "249-444-6102",  # Khalil — shares the Barrie tracking line (src=BAR)
-    "orillia": "249-444-6102",   # Khalil — shares the Barrie tracking line (src=BAR)
-    "bradford": "249-444-6102",  # Khalil — shares the Barrie tracking line (src=BAR)
-    "newmarket": "249-444-6102",  # Khalil — shares the Barrie tracking line (src=BAR)
-    "georgina": "249-444-6102",  # Khalil — shares the Barrie tracking line (src=BAR)
-    "wasaga-beach": "249-444-6102",  # Khalil — shares the Barrie tracking line (src=BAR)
     "warman": "639-638-8439",       # Trigo (Meshack) — shares the Saskatoon line
     "martensville": "639-638-8439", # Trigo (Meshack) — shares the Saskatoon line
-    "thunder-bay": "807-700-3451",  # Steve Bourgoin (Perfect Brushes) — Twilio tracking # → +18073560091, src=TBY
     "ottawa": "343-429-6895",  # Salaman (A1 Property Solutions) — Twilio tracking # → +16137956969, src=OTT
     "nepean": "343-429-6895",  # Salaman — shares the Ottawa tracking line (src=OTT)
     "kanata": "343-429-6895",  # Salaman — shares the Ottawa tracking line (src=OTT)
@@ -155,8 +148,7 @@ NEARBY = {
     # Vancouver -> Lower Mainland neighbours (SEO internal linking).
     "vancouver": ["burnaby", "north-vancouver", "west-vancouver",
                   "new-westminster", "coquitlam", "delta"],
-    # Khalil (Sairon Logistics) — Barrie / Simcoe corridor. 'newmarket' lights up
-    # automatically once that page is built (missing pages are skipped).
+    # Barrie / Simcoe corridor cross-links (pages stay live; partner removed 2026-12-04).
     "barrie": ["innisfil", "orillia", "bradford", "newmarket", "wasaga-beach"],
     "innisfil": ["barrie", "orillia", "bradford"],
     "orillia": ["barrie", "innisfil", "wasaga-beach"],

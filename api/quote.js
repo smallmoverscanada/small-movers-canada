@@ -32,10 +32,6 @@ const PARTNERS = [
     cities: ['calgary', 'airdrie'],
   },
   {
-    email: 'fuller2008.19@gmail.com',
-    cities: ['courtenay'],
-  },
-  {
     // Lower Mainland partner.
     email: 'vasylshelever6@gmail.com',
     cities: ['vancouver', 'surrey', 'north vancouver', 'richmond', 'langley', 'port moody',
@@ -63,19 +59,9 @@ const PARTNERS = [
     cities: ['saskatoon', 'warman', 'martensville'],
   },
   {
-    // Khalil (Sairon Logistics) — Barrie / Simcoe corridor (Newmarket to follow once that page is built).
-    email: 'contact@saironlogistics.com',
-    cities: ['barrie', 'innisfil', 'orillia', 'bradford', 'newmarket', 'georgina', 'wasaga beach'],
-  },
-  {
     // Vansh & Anmol Kapoor (Brothers Big Truck) — Winnipeg.
     email: 'brothersbigtruckwpg@gmail.com',
     cities: ['winnipeg'],
-  },
-  {
-    // Steve Bourgoin (Perfect Brushes) — Thunder Bay.
-    email: 'Perfectbrushesthunderbay@gmail.com',
-    cities: ['thunder bay'],
   },
   {
     // Salaman (A1 Property Solutions) — Ottawa area.
