@@ -59,6 +59,11 @@ const PARTNERS = [
     cities: ['saskatoon', 'warman', 'martensville'],
   },
   {
+    // Khalil (Sairon Logistics) — Barrie / Simcoe corridor.
+    email: 'contact@saironlogistics.com',
+    cities: ['barrie', 'innisfil', 'orillia', 'bradford', 'newmarket', 'georgina', 'wasaga beach'],
+  },
+  {
     // Vansh & Anmol Kapoor (Brothers Big Truck) — Winnipeg.
     email: 'brothersbigtruckwpg@gmail.com',
     cities: ['winnipeg'],
