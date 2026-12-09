@@ -41,14 +41,6 @@ RATE_OVERRIDES = {
     "toronto": (95, 150),
     "calgary": (100, 140),
     "airdrie": (100, 140),  # Lucien (Cargo Van Logistics) — same rates as Calgary
-    # Khalil (Sairon Logistics) — Barrie / Simcoe corridor. $85/hr 1 mover, $150/hr 2 movers.
-    "barrie": (85, 150),
-    "innisfil": (85, 150),
-    "orillia": (85, 150),
-    "bradford": (85, 150),
-    "newmarket": (85, 150),
-    "georgina": (85, 150),
-    "wasaga-beach": (85, 150),
     "winnipeg": (90, 140),  # Vansh/Anmol Kapoor — $90 1 mover, $140 2 movers (1.5h min, see 6e)
 }
 
@@ -64,13 +56,6 @@ CITY_PHONE_OVERRIDES = {
     "saskatoon": "639-638-8439",  # Trigo (Meshack) — existing Saskatoon line (kept; SK default moved to the new Twilio)
     "warman": "639-638-8439",       # Trigo (Meshack) — shares the Saskatoon line
     "martensville": "639-638-8439", # Trigo (Meshack) — shares the Saskatoon line
-    "barrie": "249-444-6102",  # Khalil (Sairon Logistics) — Twilio tracking # → +18078086110, src=BAR
-    "innisfil": "249-444-6102",  # Khalil — shares the Barrie tracking line (src=BAR)
-    "orillia": "249-444-6102",   # Khalil — shares the Barrie tracking line (src=BAR)
-    "bradford": "249-444-6102",  # Khalil — shares the Barrie tracking line (src=BAR)
-    "newmarket": "249-444-6102",  # Khalil — shares the Barrie tracking line (src=BAR)
-    "georgina": "249-444-6102",  # Khalil — shares the Barrie tracking line (src=BAR)
-    "wasaga-beach": "249-444-6102",  # Khalil — shares the Barrie tracking line (src=BAR)
     "ottawa": "343-429-6895",  # Salaman (A1 Property Solutions) — Twilio tracking # → +16137956969, src=OTT
     "nepean": "343-429-6895",  # Salaman — shares the Ottawa tracking line (src=OTT)
     "kanata": "343-429-6895",  # Salaman — shares the Ottawa tracking line (src=OTT)
@@ -154,7 +139,7 @@ NEARBY = {
     # Vancouver -> Lower Mainland neighbours (SEO internal linking).
     "vancouver": ["burnaby", "north-vancouver", "west-vancouver",
                   "new-westminster", "coquitlam", "delta"],
-    # Khalil (Sairon Logistics) — Barrie / Simcoe corridor cross-links.
+    # Barrie / Simcoe corridor cross-links (SEO internal linking; currently unassigned).
     "barrie": ["innisfil", "orillia", "bradford", "newmarket", "wasaga-beach"],
     "innisfil": ["barrie", "orillia", "bradford"],
     "orillia": ["barrie", "innisfil", "wasaga-beach"],
