@@ -681,38 +681,50 @@ _ON_LOCAL = [
 for _slug, _city, _hook in _ON_LOCAL:
     SEO_SECTIONS[_slug] = _mk_local(_city, _hook)
 
-# Edmonton & Calgary refresh (2026-11-13) — added depth sections + internal links.
+# Edmonton & Calgary SEO refresh (2026-12-11) — small-move + pricing depth, internal
+# links, no em dashes. Injected after the rate swap, so literal rates here are preserved.
 SEO_SECTIONS["edmonton"] = (
     '<section class="local-seo" style="padding:56px 20px;">\n'
     '  <div class="container" style="max-width:820px;">\n'
-    '    <h2 style="margin-bottom:16px;">Small Moves Across Edmonton &amp; Area</h2>\n'
+    '    <h2 style="margin-bottom:16px;">Small Moves Across Edmonton and Area</h2>\n'
     '    <p style="color:#3a4f63; line-height:1.8; margin-bottom:16px;">Most of our Edmonton jobs are '
-    'the small, specific moves the big van lines either turn down or overcharge for &mdash; a mattress or '
-    'couch across town, a studio or one-bedroom apartment, a condo downsizing, or a reno\'s worth of '
-    'furniture into storage. Because we send a right-sized crew and bill by the hour, you are not paying '
+    'the small, specific moves the big van lines either turn down or overcharge for: a mattress or couch '
+    'across town, a studio or one-bedroom apartment, a condo downsizing, or a single item picked up off '
+    'Marketplace. Because we send a right-sized crew and bill by the hour, you are not paying '
     'five-ton-truck rates for a half-ton job.</p>\n'
-    '    <p style="color:#3a4f63; line-height:1.8;">We cover the whole city and the surrounding '
-    'communities with the same hourly pricing, so a move out to '
-    '<a href="/sherwood-park/" style="color:#2c7a5b; font-weight:700;">Sherwood Park movers</a>, '
-    '<a href="/spruce-grove/" style="color:#2c7a5b; font-weight:700;">Spruce Grove movers</a> or '
-    '<a href="/leduc/" style="color:#2c7a5b; font-weight:700;">Leduc movers</a> costs the same honest '
-    'rate as a move within Edmonton. Give us the pickup and drop-off and we will send back a quick, flat '
-    'estimate.</p>\n'
+    '    <p style="color:#3a4f63; line-height:1.8; margin-bottom:16px;">We cover the whole city and the '
+    'surrounding communities at the same hourly rate, so a move out to '
+    '<a href="/st-albert/" style="color:#2c7a5b; font-weight:700;">St. Albert</a>, '
+    '<a href="/sherwood-park/" style="color:#2c7a5b; font-weight:700;">Sherwood Park</a>, '
+    '<a href="/spruce-grove/" style="color:#2c7a5b; font-weight:700;">Spruce Grove</a> or '
+    '<a href="/leduc/" style="color:#2c7a5b; font-weight:700;">Leduc</a> costs the same as a move within '
+    'Edmonton. Give us the pickup and drop-off and we will send back a quick estimate.</p>\n'
+    '    <h2 style="margin:28px 0 16px;">How Much Do Movers Cost in Edmonton?</h2>\n'
+    '    <p style="color:#3a4f63; line-height:1.8;">Our Edmonton small moves are $90/hr for one mover and '
+    '$140/hr for two movers, plus a $75 truck and fuel fee. Moves have a 3-hour minimum, which comfortably '
+    'covers most studios, one-bedroom apartments, and single-item jobs. You pay by the hour, so a small '
+    'move only costs the time it actually takes.</p>\n'
     '  </div>\n</section>\n\n'
 )
 SEO_SECTIONS["calgary"] = (
     '<section class="local-seo" style="padding:56px 20px;">\n'
     '  <div class="container" style="max-width:820px;">\n'
-    '    <h2 style="margin-bottom:16px;">Small Moves Across Calgary &amp; Area</h2>\n'
+    '    <h2 style="margin-bottom:16px;">Single-Item and Small Moves in Calgary</h2>\n'
     '    <p style="color:#3a4f63; line-height:1.8; margin-bottom:16px;">Calgary\'s small-move market is '
-    'exactly what we are built for &mdash; the single-item deliveries, studio and one-bedroom moves, and '
-    'condo downsizings that do not need a full crew and a five-ton truck. We bill by the hour with no '
-    'truck minimums, so a Beltline condo or a Kensington walk-up costs only the time it actually takes, '
-    'not a padded flat rate.</p>\n'
-    '    <p style="color:#3a4f63; line-height:1.8;">We also cover the towns around the city, so whether '
-    'you are moving within Calgary or out to '
-    '<a href="/airdrie/" style="color:#2c7a5b; font-weight:700;">Airdrie movers</a>, it is the same '
-    'by-the-hour pricing. Send us both addresses and we will come back with an honest quote.</p>\n'
+    'exactly what we are built for: single-item deliveries like one couch or one appliance, Marketplace '
+    'pickups, studio and one-bedroom moves, and condo downsizings that do not need a full crew and a '
+    'five-ton truck. We bill by the hour with no truck minimums, so a Beltline condo or a Kensington '
+    'walk-up costs only the time it actually takes, not a padded flat rate.</p>\n'
+    '    <h2 style="margin:28px 0 16px;">Affordable Small Moves in Calgary</h2>\n'
+    '    <p style="color:#3a4f63; line-height:1.8; margin-bottom:16px;">Our Calgary rate is $100/hr for '
+    'one mover and $140/hr for two movers, with truck, equipment and insurance included. One mover has a '
+    '1-hour minimum and two movers have a 2.5-hour minimum, so a small, well-packed move stays affordable. '
+    'You only pay for the time on the clock.</p>\n'
+    '    <p style="color:#3a4f63; line-height:1.8;">We also cover the towns around the city at the same '
+    'by-the-hour pricing, so whether you are moving within Calgary or out to '
+    '<a href="/airdrie/" style="color:#2c7a5b; font-weight:700;">Airdrie</a> or '
+    '<a href="/red-deer/" style="color:#2c7a5b; font-weight:700;">Red Deer</a>, send us both addresses '
+    'and we will come back with an honest quote.</p>\n'
     '  </div>\n</section>\n\n'
 )
 
@@ -748,6 +760,38 @@ FAQS = {
         ("Do you offer same-day moves in Vancouver?",
          "Often yes, depending on the day's schedule. Send a quote request and we will confirm the "
          "soonest availability."),
+    ],
+    "edmonton": [
+        ("How much do movers cost in Edmonton?",
+         "Our Edmonton small moves are $90/hr for one mover and $140/hr for two movers, plus a $75 truck "
+         "and fuel fee. You pay by the hour, so a small apartment or single-item move only costs the time "
+         "it takes."),
+        ("Is there a minimum number of hours?",
+         "Edmonton moves have a 3-hour minimum, whether you book one mover or two. That comfortably covers "
+         "most studios, one-bedroom apartments, and single-item jobs."),
+        ("Can you move a single item?",
+         "Yes. A single couch, mattress, fridge or appliance is one of the most common Edmonton jobs we "
+         "do, handled by the hour with one mover."),
+        ("How quickly can I book a move?",
+         "Often same-day or next-day, depending on the schedule. Send a quick quote request and we will "
+         "confirm the soonest slot."),
+    ],
+    "calgary": [
+        ("How much do movers cost in Calgary?",
+         "Our Calgary small moves are $100/hr for one mover and $140/hr for two movers, with truck, "
+         "equipment and insurance included. You pay by the hour with no truck minimums, so a condo or "
+         "single-item move only costs the time it takes."),
+        ("Is there a minimum number of hours?",
+         "One mover has a 1-hour minimum and two movers have a 2.5-hour minimum. Single-item and small "
+         "apartment moves usually fit well inside that."),
+        ("Can you move a single item?",
+         "Yes. One couch, one appliance or a Marketplace pickup is one of the most common Calgary jobs we "
+         "do, handled by the hour with one mover."),
+        ("Do you move on weekends?",
+         "Yes. We book 7 days a week, including evenings and weekends, subject to availability."),
+        ("How quickly can I book a move?",
+         "Often same-day or next-day, depending on the schedule. Send a quick quote request and we will "
+         "confirm the soonest availability."),
     ],
 }
 
