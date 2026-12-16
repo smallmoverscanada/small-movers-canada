@@ -16,7 +16,7 @@ const PARTNERS = [
     email: 'smallmovers.ontario@gmail.com',
     cities: ['guelph', 'hamilton', 'kitchener', 'brantford', 'cambridge', 'burlington',
              'niagara falls', 'st. catharines',
-             'mississauga', 'brampton', 'etobicoke', 'north york', 'vaughan', 'oakville',
+             'mississauga', 'brampton', 'north york', 'oakville',
              'stoney creek', 'ancaster', 'grimsby', 'georgetown', 'maple', 'aurora',
              'port dover', 'binbrook', 'caledonia', 'acton', 'st. jacobs', 'smithville',
              'waterdown', 'dundas', 'welland', 'thorold', 'halton hills', 'milton',
@@ -69,15 +69,12 @@ const PARTNERS = [
     cities: ['ottawa', 'nepean', 'kanata', 'orleans'],
   },
   {
-    // Muetez — Toronto (Toronto, East York, Markham, Richmond Hill).
-    email: 'muetaz2017@gmail.com',
-    cities: ['toronto', 'east york', 'markham', 'richmond hill'],
-  },
-  {
-    // Brad (Oshawa / Durham area).
+    // Brad (Oshawa / Durham area + GTA). Took over Toronto, East York, Markham,
+    // Richmond Hill (from Muetez) and Etobicoke, Vaughan (from Sal) on 2026-12-16.
     email: 'pwservices24@gmail.com',
     cities: ['whitby', 'clarington', 'kawartha lakes', 'belleville', 'whitchurch-stouffville',
-             'ajax', 'pickering', 'peterborough', 'oshawa', 'scarborough'],
+             'ajax', 'pickering', 'peterborough', 'oshawa', 'scarborough',
+             'toronto', 'east york', 'markham', 'richmond hill', 'etobicoke', 'vaughan'],
   },
 ];
 

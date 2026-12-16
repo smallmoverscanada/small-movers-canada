@@ -60,10 +60,6 @@ CITY_PHONE_OVERRIDES = {
     "nepean": "343-429-6895",  # Salaman — shares the Ottawa tracking line (src=OTT)
     "kanata": "343-429-6895",  # Salaman — shares the Ottawa tracking line (src=OTT)
     "orleans": "343-429-6895", # Salaman — shares the Ottawa tracking line (src=OTT)
-    "toronto": "365-825-7868",       # Muetez — Toronto Twilio tracking number
-    "east-york": "365-825-7868",     # Muetez — shares the Toronto tracking line
-    "markham": "365-825-7868",       # Muetez — shares the Toronto tracking line
-    "richmond-hill": "365-825-7868", # Muetez — shares the Toronto tracking line
 }
 # smallmovers.ontario (SW/Central ON) — one tracking number across those city pages.
 for _slug in ["guelph", "hamilton", "kitchener", "brantford", "cambridge", "burlington",
@@ -111,6 +107,14 @@ ON_PARTNER_SLUGS += SAL_BATCH_SLUGS
 BRAD_SLUGS = ["whitby", "clarington", "kawartha-lakes", "belleville", "whitchurch-stouffville",
               "ajax", "pickering", "peterborough", "oshawa", "scarborough"]
 for _slug in BRAD_SLUGS:
+    CITY_PHONE_OVERRIDES[_slug] = "365-650-8737"  # Brad's Twilio tracking # → +12505323331, src=DUR
+
+# Brad also took over these 6 GTA pages 2026-12-16 (reassigned from Muetez: Toronto,
+# East York, Markham, Richmond Hill; and from Sal: Etobicoke, Vaughan). Calls + forms
+# go to Brad on his existing line (src=DUR). Placed after the Sal loop so it overrides
+# Etobicoke/Vaughan. Pricing left unchanged: Toronto keeps $95/$150, Etobicoke/Vaughan
+# stay on Sal's $50 flat-fee model (still in ON_PARTNER_SLUGS).
+for _slug in ["toronto", "east-york", "markham", "richmond-hill", "etobicoke", "vaughan"]:
     CITY_PHONE_OVERRIDES[_slug] = "365-650-8737"  # Brad's Twilio tracking # → +12505323331, src=DUR
 
 # Cities that have a dedicated Senior Moves landing page — a contextual link is
