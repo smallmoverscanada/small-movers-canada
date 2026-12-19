@@ -105,6 +105,31 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Name and email are required.' });
   }
 
+  // Optional lead-quality fields — present only on Sal's city pages (extended form).
+  // When absent, moveLines stays empty and behaviour is identical to before.
+  const locText = (building, access, flights, floor) => {
+    const b2 = (building || '').toString().trim();
+    const a2 = (access || '').toString().trim();
+    const f2 = (flights || '').toString().trim();
+    const fl2 = (floor || '').toString().trim();
+    const parts = [];
+    if (b2) parts.push(b2);
+    if (a2) {
+      let a = a2;
+      if (a2 === 'Stairs' && f2) a += ` (${f2} flights)`;
+      else if (a2 === 'Elevator' && fl2) a += ` (floor ${fl2})`;
+      parts.push(a);
+    }
+    return parts.join(', ');
+  };
+  const moveLines = [];
+  const fromText = locText(b.from_building, b.from_access, b.from_flights, b.from_floor);
+  const toText = locText(b.to_building, b.to_access, b.to_flights, b.to_floor);
+  const moversText = (b.movers || '').toString().trim();
+  if (fromText) moveLines.push(['Moving from', fromText]);
+  if (toText) moveLines.push(['Moving to', toText]);
+  if (moversText) moveLines.push(['Movers needed', moversText]);
+
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.error('RESEND_API_KEY is not set');
@@ -125,6 +150,7 @@ export default async function handler(req, res) {
         ${row('Date of move', lead.date)}
         ${row('City', lead.city)}
         ${row("What they're moving", lead.details)}
+        ${moveLines.map(([l, v]) => row(l, v)).join('')}
         ${lead.residence ? row('Residence', lead.residence) : ''}
         ${lead.lead_type ? row('Lead type', lead.lead_type) : ''}
         ${lead.contact_preference ? row('Preferred contact', lead.contact_preference) : ''}
@@ -155,11 +181,18 @@ export default async function handler(req, res) {
   if (!sheetUrl) {
     console.error('GOOGLE_SHEETS_WEBHOOK_URL is not set — lead emailed but NOT logged to the sheet');
   }
+  // Append the optional move details to the EXISTING Details column as labelled text.
+  // The tracker reads the sheet by column position, so we must not add new columns.
+  const sheetDetails = moveLines.length
+    ? (lead.details ? lead.details + '\n\n' : '') + 'Move details:\n' +
+      moveLines.map(([l, v]) => `${l}: ${v}`).join('\n')
+    : lead.details;
+  const sheetLead = { ...lead, details: sheetDetails };
   const sheetPromise = sheetUrl
     ? fetch(sheetUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(lead),
+        body: JSON.stringify(sheetLead),
       })
     : Promise.resolve(null);
 

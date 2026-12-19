@@ -117,6 +117,119 @@ for _slug in BRAD_SLUGS:
 for _slug in ["toronto", "east-york", "markham", "richmond-hill", "etobicoke", "vaughan"]:
     CITY_PHONE_OVERRIDES[_slug] = "365-650-8737"  # Brad's Twilio tracking # → +12505323331, src=DUR
 
+# Optional lead-quality form fields (added 2026-12-19) show only on Sal's city pages.
+# Derived from his pricing group (ON_PARTNER_SLUGS) minus Etobicoke/Vaughan, which moved
+# to Brad 2026-12-16 but were kept on Sal's $50-fee pricing — so they must NOT get the
+# extended form. Reuses the existing mapping instead of duplicating the city list.
+EXTENDED_FORM_CITIES = set(ON_PARTNER_SLUGS) - {"etobicoke", "vaughan"}
+
+DEFAULT_DETAILS_PLACEHOLDER = "e.g. couch, dresser, boxes..."
+SAL_DETAILS_PLACEHOLDER = "List your items, e.g. queen bed + frame, dresser, couch, TV, ~15 boxes."
+
+# Injected at <!--CITY_EXTENDED_FORM--> for EXTENDED_FORM_CITIES only. All fields are
+# optional. CSS + JS are scoped inside this block so pages without it stay byte-identical.
+EXTENDED_FORM_HTML = """        <style>
+          .xqf-field { margin-bottom: 16px; }
+          .xqf-field > label { display:block; font-size:0.78rem; font-weight:600; color:#3a4f63; margin-bottom:4px; }
+          .xqf-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+          .xqf-grid select, .xqf-cond input {
+            width:100%; padding:11px 14px; border:1.5px solid #d8dde3; border-radius:8px;
+            font-size:0.92rem; color:#0E2A47; background:#fafafa; outline:none; transition:border-color 0.2s;
+          }
+          .xqf-grid select:focus, .xqf-cond input:focus { border-color:#4DA8DA; background:#fff; }
+          .xqf-cond { margin-top:10px; }
+          .xqf-radios { display:flex; gap:18px; margin-top:6px; flex-wrap:wrap; }
+          .xqf-radios label { font-weight:400; display:flex; align-items:center; gap:6px; cursor:pointer; font-size:0.92rem; color:#0E2A47; }
+          .xqf-note { margin-top:8px; font-size:0.82rem; line-height:1.5; color:#3a4f63; background:#F6F1E7; border-radius:8px; padding:10px 12px; }
+        </style>
+        <div class="xqf-field">
+          <label>Moving from</label>
+          <div class="xqf-grid">
+            <select name="from_building" aria-label="Moving from: building type">
+              <option value="">Building type</option>
+              <option>House</option>
+              <option>Apartment/Condo</option>
+              <option>Townhouse</option>
+              <option>Storage unit</option>
+              <option>Office</option>
+              <option>Other</option>
+            </select>
+            <select name="from_access" class="xqf-access" aria-label="Moving from: access">
+              <option value="">Access</option>
+              <option>Ground level</option>
+              <option>Stairs</option>
+              <option>Elevator</option>
+            </select>
+          </div>
+          <div class="xqf-cond xqf-flights" style="display:none;">
+            <input type="number" name="from_flights" min="1" inputmode="numeric" placeholder="How many flights of stairs?" disabled>
+          </div>
+          <div class="xqf-cond xqf-floor" style="display:none;">
+            <input type="number" name="from_floor" min="1" inputmode="numeric" placeholder="Which floor?" disabled>
+          </div>
+        </div>
+        <div class="xqf-field">
+          <label>Moving to</label>
+          <div class="xqf-grid">
+            <select name="to_building" aria-label="Moving to: building type">
+              <option value="">Building type</option>
+              <option>House</option>
+              <option>Apartment/Condo</option>
+              <option>Townhouse</option>
+              <option>Storage unit</option>
+              <option>Office</option>
+              <option>Other</option>
+            </select>
+            <select name="to_access" class="xqf-access" aria-label="Moving to: access">
+              <option value="">Access</option>
+              <option>Ground level</option>
+              <option>Stairs</option>
+              <option>Elevator</option>
+            </select>
+          </div>
+          <div class="xqf-cond xqf-flights" style="display:none;">
+            <input type="number" name="to_flights" min="1" inputmode="numeric" placeholder="How many flights of stairs?" disabled>
+          </div>
+          <div class="xqf-cond xqf-floor" style="display:none;">
+            <input type="number" name="to_floor" min="1" inputmode="numeric" placeholder="Which floor?" disabled>
+          </div>
+        </div>
+        <div class="xqf-field">
+          <label>How many movers do you need?</label>
+          <div class="xqf-radios">
+            <label><input type="radio" name="movers" value="1 mover"> 1 mover</label>
+            <label><input type="radio" name="movers" value="2+ movers"> 2+ movers</label>
+            <label><input type="radio" name="movers" value="Unsure"> Unsure</label>
+          </div>
+          <div class="xqf-note xqf-movers-note" style="display:none;">2-mover jobs have a 2.5-hour minimum. For a few items, 1 mover is usually the better value.</div>
+        </div>
+        <script>
+        (function(){
+          var card = (document.currentScript && document.currentScript.closest('.quote-form-card')) || document;
+          function show(wrap, on){
+            if(!wrap) return;
+            wrap.style.display = on ? 'block' : 'none';
+            var inp = wrap.querySelector('input');
+            if(inp){ inp.disabled = !on; if(!on){ inp.value = ''; } }
+          }
+          card.querySelectorAll('.xqf-access').forEach(function(sel){
+            var field = sel.closest('.xqf-field');
+            var flights = field.querySelector('.xqf-flights');
+            var floor = field.querySelector('.xqf-floor');
+            function toggle(){ show(flights, sel.value === 'Stairs'); show(floor, sel.value === 'Elevator'); }
+            sel.addEventListener('change', toggle);
+            toggle();
+          });
+          var note = card.querySelector('.xqf-movers-note');
+          card.querySelectorAll('input[name="movers"]').forEach(function(r){
+            r.addEventListener('change', function(){
+              if(note){ note.style.display = (r.value === '2+ movers') ? 'block' : 'none'; }
+            });
+          });
+        })();
+        </script>
+"""
+
 # Cities that have a dedicated Senior Moves landing page — a contextual link is
 # injected into the city page (see render()).
 SENIOR_MOVES = {"hamilton": "/hamilton/senior-moves/", "surrey": "/surrey/senior-moves/"}
@@ -881,6 +994,15 @@ def render(template, row, blog_by_city, reviews_by_city, city_names):
     out = out.replace("[NEIGHBORHOODS]", esc(row.get("neighbourhoods")))
     out = out.replace("[PARAGRAPH]", esc(row.get("local_paragraph")))
     out = out.replace("[CITY]", esc(city))
+
+    # 5b. Optional lead-quality form fields — Sal's pages only. The marker is consumed
+    #     (with its newline) on every other page so their form stays byte-identical.
+    if slug in EXTENDED_FORM_CITIES:
+        out = out.replace("<!--CITY_EXTENDED_FORM-->\n", EXTENDED_FORM_HTML)
+        out = out.replace("[DETAILS_PLACEHOLDER]", SAL_DETAILS_PLACEHOLDER)
+    else:
+        out = out.replace("<!--CITY_EXTENDED_FORM-->\n", "")
+        out = out.replace("[DETAILS_PLACEHOLDER]", DEFAULT_DETAILS_PLACEHOLDER)
 
     # 6. Pricing overrides (only for cities that differ from the defaults).
     if rate1 != 85:
