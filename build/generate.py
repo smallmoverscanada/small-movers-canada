@@ -90,7 +90,7 @@ for _slug in LM_SLUGS:
 # Edmonton partner (Sugam) pricing — $90/hr 1 mover, $140/hr 2 movers, 3-hour minimum,
 # plus a $75 truck & fuel fee.
 EDM_SLUGS = ["edmonton", "sherwood-park", "fort-saskatchewan", "leduc",
-             "spruce-grove", "beaumont"]
+             "spruce-grove", "beaumont", "st-albert"]
 for _slug in EDM_SLUGS:
     RATE_OVERRIDES[_slug] = (90, 140)
     CITY_PHONE_OVERRIDES[_slug] = "587-713-9768"  # Sugam's Edmonton-area tracking number

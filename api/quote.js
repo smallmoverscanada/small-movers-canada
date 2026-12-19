@@ -25,7 +25,7 @@ const PARTNERS = [
   {
     email: 'Sugam.passi07@gmail.com',
     cities: ['edmonton', 'sherwood park', 'fort saskatchewan', 'leduc',
-             'spruce grove', 'beaumont'],
+             'spruce grove', 'beaumont', 'st. albert', 'st albert'],
   },
   {
     email: 'cargovanlogistics@gmail.com',
