@@ -74,7 +74,8 @@ const PARTNERS = [
     email: 'pwservices24@gmail.com',
     cities: ['whitby', 'clarington', 'kawartha lakes', 'belleville', 'whitchurch-stouffville',
              'ajax', 'pickering', 'peterborough', 'oshawa', 'scarborough',
-             'toronto', 'east york', 'markham', 'richmond hill', 'etobicoke', 'vaughan'],
+             'toronto', 'east york', 'markham', 'richmond hill', 'etobicoke', 'vaughan',
+             'newmarket', 'georgina', 'bradford'],
   },
 ];
 

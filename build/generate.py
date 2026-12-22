@@ -105,7 +105,9 @@ ON_PARTNER_SLUGS += SAL_BATCH_SLUGS
 # number across his pages → forwards to his cell 250-532-3331 (src=DUR). Default
 # pricing (not on the smallmovers.ontario $50 flat-fee model).
 BRAD_SLUGS = ["whitby", "clarington", "kawartha-lakes", "belleville", "whitchurch-stouffville",
-              "ajax", "pickering", "peterborough", "oshawa", "scarborough"]
+              "ajax", "pickering", "peterborough", "oshawa", "scarborough",
+              # Added 2026-12-22 — ex-Khalil Barrie/Simcoe orphans Brad took on (Markham-based).
+              "newmarket", "georgina", "bradford"]
 for _slug in BRAD_SLUGS:
     CITY_PHONE_OVERRIDES[_slug] = "365-650-8737"  # Brad's Twilio tracking # → +12505323331, src=DUR
 
